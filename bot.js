@@ -87,8 +87,11 @@ function cleanup() {
   clearInterval(jumpTimer);
   clearTimeout(releaseTimer);
 }
-bot.on('kicked', () => console.error('Server disconnected the bot. Check server access and rules.'));
-bot.on('error', () => console.error('Connection error. Check the server address and version.'));
-bot.on('end', cleanup);
+bot.on('kicked', (reason) => console.error('Server kicked the bot:', typeof reason === 'string' ? reason : JSON.stringify(reason)));
+bot.on('error', (err) => console.error('Connection error:', err.code || '', err.message));
+bot.on('end', (reason) => {
+  console.log('Disconnected:', reason);
+  cleanup();
+});
 process.on('SIGINT', () => { cleanup(); bot.quit(); process.exit(0); });
 process.on('SIGTERM', () => { cleanup(); bot.quit(); process.exit(0); });
