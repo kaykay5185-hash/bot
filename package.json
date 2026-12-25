@@ -1,0 +1,9 @@
+{
+  "name": "minecraft-afk-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node --env-file-if-exists=.env bot.js" },
+  "dependencies": { "mineflayer": "^4.0.0" }
+}
